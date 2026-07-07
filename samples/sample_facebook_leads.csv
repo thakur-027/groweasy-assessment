@@ -1,0 +1,8 @@
+ad_id,campaign_name,form_name,created_time,full_name,email,phone_number,city,platform
+fb_001,Real Estate Campaign,Property Inquiry,2026-05-13 14:20:48,Arjun Mehta,arjun.mehta@gmail.com,+919812345678,Mumbai,Facebook
+fb_002,Real Estate Campaign,Property Inquiry,2026-05-13 14:25:30,Sneha Reddy,sneha.reddy@yahoo.com,+919812345679,Hyderabad,Facebook
+fb_003,Summer Sale Leads,Discount Offer,2026-05-13 14:30:15,Vikram Singh,vikram.s@outlook.com,+919812345680,Delhi,Facebook
+fb_004,Summer Sale Leads,Discount Offer,2026-05-13 14:35:22,Ananya Sharma,ananya.sharma@gmail.com,+919812345681,Pune,Facebook
+fb_005,Brand Awareness,Newsletter Signup,2026-05-14 09:10:00,Karthik R,,+919812345682,Chennai,Facebook
+fb_006,Real Estate Campaign,Property Inquiry,2026-05-14 09:15:00,,,,Mumbai,Facebook
+fb_007,Lead Gen Q2,Contact Form,2026-05-14 10:20:00,Pooja Desai,pooja.desai@gmail.com;pooja.backup@gmail.com,+919812345683 / +919812345684,Bangalore,Facebook

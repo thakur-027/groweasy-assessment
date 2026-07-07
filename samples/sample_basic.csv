@@ -1,0 +1,11 @@
+Full Name,Email Address,Phone Number,Lead Status,Company Name,City,Notes
+John Doe,john.doe@example.com,+919876543210,Interested,GrowEasy,Mumbai,"Client wants a demo next week"
+Sarah Johnson,sarah.johnson@example.com,+919876543211,No Answer,Tech Solutions,Bangalore,"Called twice, no response"
+Rajesh Patel,rajesh.patel@example.com,+919876543212,Not Interested,Startup Inc,Delhi,"Budget constraints"
+Priya Singh,priya.singh@example.com,+919876543213,Deal Closed,Enterprise Corp,Pune,"Onboarding scheduled for Monday"
+Amit Kumar,amit.kumar@example.com,+919876543214,Interested,Digital World,Chennai,"Requested pricing details"
+Lisa Wang,,+14155551234,No Answer,CloudTech,,"International lead, no response yet"
+,invalid-record@test.com,,Bad Lead,,,No phone number provided
+No Contact Info,,,,Test Company,,This record should be skipped
+Ravi Sharma,ravi.sharma@example.com,+919876543215,Follow Up,Real Estate Corp,Hyderabad,"Looking at 3BHK in sarjapur"
+Meera Nair,meera.nair@example.com,+919876543216,Interested,PropertyHub,Kochi,"Enquired about eden park project"
