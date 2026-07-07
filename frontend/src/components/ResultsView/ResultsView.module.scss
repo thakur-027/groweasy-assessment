@@ -1,5 +1,5 @@
 .container {
-  animation: slideUp 0.5s ease;
+  animation: slideUp 0.4s ease;
 }
 
 /* ── Stats Grid ──────────────────────────────────────────────────── */
@@ -14,37 +14,37 @@
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-lg);
+  padding: var(--space-md);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   background: var(--color-bg-secondary);
-  transition: all var(--transition-normal);
+  transition: all var(--transition-fast);
 }
 
 .statCard:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-hover);
 }
 
 .statTotal {
-  border-left: 3px solid var(--color-info);
+  border-top: 2px solid var(--color-text-secondary);
 }
 
 .statSuccess {
-  border-left: 3px solid var(--color-success);
+  border-top: 2px solid var(--color-success);
 }
 
 .statSkipped {
-  border-left: 3px solid var(--color-warning);
+  border-top: 2px solid var(--color-warning);
 }
 
 .statRate {
-  border-left: 3px solid var(--color-accent);
+  border-top: 2px solid var(--color-brand);
 }
 
 .statIcon {
-  font-size: 28px;
+  font-size: 20px;
   flex-shrink: 0;
+  color: var(--color-text-secondary);
 }
 
 .statInfo {
@@ -53,10 +53,10 @@
 }
 
 .statNumber {
-  font-size: var(--font-size-2xl);
-  font-weight: 800;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
   color: var(--color-text-primary);
-  line-height: 1.1;
+  line-height: 1.2;
 }
 
 .statLabel {
@@ -64,6 +64,7 @@
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  font-weight: 500;
 }
 
 /* ── Tabs ─────────────────────────────────────────────────────────── */
@@ -74,7 +75,7 @@
 .tabList {
   display: flex;
   gap: var(--space-xs);
-  padding: 4px;
+  padding: 3px;
   background: var(--color-bg-secondary);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
@@ -85,7 +86,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: 10px 20px;
+  padding: 6px 14px;
   font-family: var(--font-family);
   font-size: var(--font-size-sm);
   font-weight: 500;
@@ -99,27 +100,28 @@
 
 .tab:hover {
   color: var(--color-text-primary);
-  background: var(--color-bg-tertiary);
 }
 
 .tabActive {
   color: var(--color-text-primary);
   background: var(--color-bg-tertiary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .tabBadge {
-  padding: 2px 8px;
+  padding: 1px 6px;
   font-size: var(--font-size-xs);
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  background: var(--color-accent-light);
-  color: var(--color-accent);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
 }
 
 .tabBadgeWarning {
-  background: rgba(243, 156, 18, 0.12);
+  background: rgba(234, 179, 8, 0.08);
   color: var(--color-warning);
+  border-color: rgba(234, 179, 8, 0.15);
 }
 
 /* ── Table Wrapper ───────────────────────────────────────────────── */
@@ -130,7 +132,7 @@
 /* ── Actions ─────────────────────────────────────────────────────── */
 .actions {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--space-md);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-border);
@@ -144,6 +146,10 @@
 
   .actions {
     flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
   }
 }
 

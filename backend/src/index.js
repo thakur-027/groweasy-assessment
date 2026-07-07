@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
-import { config } from "./config";
-import csvRoutes from "./routes/csv.routes";
-import { errorHandler } from "./middleware/error-handler";
+import { config } from "./config/index.js";
+import csvRoutes from "./routes/csv.routes.js";
+import { errorHandler } from "./middleware/error-handler.js";
 
 const app = express();
 

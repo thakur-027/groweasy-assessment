@@ -1,11 +1,9 @@
-import type { UploadResponse, ProcessingResult } from "./types";
-
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
 
 /**
  * Upload a CSV file and get preview data (no AI processing).
  */
-export async function uploadCSV(file: File): Promise<UploadResponse> {
+export async function uploadCSV(file) {
   const formData = new FormData();
   formData.append("file", file);
 
@@ -25,10 +23,7 @@ export async function uploadCSV(file: File): Promise<UploadResponse> {
 /**
  * Send parsed records for AI extraction.
  */
-export async function processCSV(
-  headers: string[],
-  records: Record<string, string>[]
-): Promise<ProcessingResult> {
+export async function processCSV(headers, records) {
   const response = await fetch(`${API_BASE}/process`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

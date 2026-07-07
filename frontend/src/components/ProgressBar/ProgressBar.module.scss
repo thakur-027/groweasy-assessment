@@ -3,7 +3,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
-  animation: fadeIn 0.5s ease;
+  animation: fadeIn 0.4s ease;
 }
 
 /* ── Header ──────────────────────────────────────────────────────── */
@@ -15,19 +15,19 @@
 }
 
 .iconPulse {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-accent-light);
-  animation: pulseGlow 2s ease-in-out infinite;
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
   flex-shrink: 0;
 }
 
 .aiIcon {
-  font-size: 24px;
+  font-size: 20px;
 }
 
 .headerText {
@@ -35,14 +35,14 @@
 }
 
 .title {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
+  font-size: var(--font-size-base);
+  font-weight: 600;
   color: var(--color-text-primary);
   margin-bottom: 2px;
 }
 
 .subtitle {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
 }
 
@@ -56,44 +56,30 @@
 
 .progressTrack {
   flex: 1;
-  height: 10px;
+  height: 6px;
   background: var(--color-bg-tertiary);
   border-radius: var(--radius-full);
   overflow: hidden;
   position: relative;
+  border: 1px solid var(--color-border);
 }
 
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-accent), #27ae60);
+  background: var(--color-text-primary);
   border-radius: var(--radius-full);
-  transition: width 0.5s ease;
-  position: relative;
-  z-index: 1;
+  transition: width 0.4s ease;
 }
 
 .progressShimmer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.2) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s linear infinite;
-  border-radius: var(--radius-full);
-  z-index: 2;
+  display: none;
 }
 
 .progressPercent {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  color: var(--color-accent);
-  min-width: 50px;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  min-width: 40px;
   text-align: right;
 }
 
@@ -102,8 +88,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-lg);
-  padding: var(--space-md) var(--space-lg);
+  padding: var(--space-md);
   background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   margin-bottom: var(--space-md);
 }
@@ -119,11 +106,12 @@
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  font-weight: 500;
 }
 
 .statValue {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text-primary);
   display: flex;
   align-items: center;
@@ -131,20 +119,19 @@
 }
 
 .statActive {
-  color: var(--color-accent);
+  color: var(--color-text-primary);
 }
 
 .activeDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-accent);
-  animation: pulse 1.5s ease-in-out infinite;
+  background: var(--color-success);
 }
 
 .statDivider {
   width: 1px;
-  height: 32px;
+  height: 24px;
   background: var(--color-border);
 }
 
@@ -154,14 +141,13 @@
   align-items: flex-start;
   gap: var(--space-sm);
   font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-  line-height: 1.5;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
 }
 
-/* ── Animation ───────────────────────────────────────────────────── */
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 10px rgba(46, 204, 113, 0.2); }
-  50% { box-shadow: 0 0 25px rgba(46, 204, 113, 0.35); }
+.tips svg {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
 }
 
 /* ── Responsive ──────────────────────────────────────────────────── */
@@ -179,5 +165,6 @@
   .statDivider {
     width: 100%;
     height: 1px;
+    background: var(--color-border);
   }
 }

@@ -1,27 +1,16 @@
 "use client";
 
 import React from "react";
-import type { AppStep } from "@/lib/types";
-import styles from "./StepIndicator.module.css";
+import styles from "./StepIndicator.module.scss";
 
-interface StepInfo {
-  key: AppStep;
-  label: string;
-  icon: string;
-}
-
-const STEPS: StepInfo[] = [
+const STEPS = [
   { key: "upload", label: "Upload CSV", icon: "📁" },
   { key: "preview", label: "Preview Data", icon: "👁" },
   { key: "processing", label: "AI Processing", icon: "🤖" },
   { key: "results", label: "Results", icon: "✅" },
 ];
 
-interface StepIndicatorProps {
-  currentStep: AppStep;
-}
-
-export default function StepIndicator({ currentStep }: StepIndicatorProps) {
+export default function StepIndicator({ currentStep }) {
   const currentIndex = STEPS.findIndex((s) => s.key === currentStep);
 
   return (

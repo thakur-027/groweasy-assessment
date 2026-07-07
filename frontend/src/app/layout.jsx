@@ -1,18 +1,13 @@
-import type { Metadata } from "next";
 import "./globals.css";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "GrowEasy CSV Importer — AI-Powered CRM Lead Import",
   description:
     "Upload any CSV file and let AI intelligently map your data into GrowEasy CRM format. Supports Facebook leads, Google Ads exports, custom spreadsheets, and more.",
   keywords: ["GrowEasy", "CSV", "CRM", "AI", "lead import", "data mapping"],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>

@@ -1,20 +1,14 @@
 "use client";
 
 import React, { useState, useRef, useCallback } from "react";
-import styles from "./UploadZone.module.css";
+import styles from "./UploadZone.module.scss";
 
-interface UploadZoneProps {
-  onFileSelect: (file: File) => void;
-  isLoading: boolean;
-  error?: string;
-}
-
-export default function UploadZone({ onFileSelect, isLoading, error }: UploadZoneProps) {
+export default function UploadZone({ onFileSelect, isLoading, error }) {
   const [isDragOver, setIsDragOver] = useState(false);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const fileInputRef = useRef(null);
 
-  const validateFile = useCallback((file: File): string | null => {
+  const validateFile = useCallback((file) => {
     if (!file.name.toLowerCase().endsWith(".csv") && file.type !== "text/csv") {
       return "Please upload a valid CSV file";
     }
@@ -25,7 +19,7 @@ export default function UploadZone({ onFileSelect, isLoading, error }: UploadZon
   }, []);
 
   const handleFile = useCallback(
-    (file: File) => {
+    (file) => {
       const validationError = validateFile(file);
       if (validationError) {
         alert(validationError);
@@ -37,20 +31,20 @@ export default function UploadZone({ onFileSelect, isLoading, error }: UploadZon
     [onFileSelect, validateFile]
   );
 
-  const handleDragOver = useCallback((e: React.DragEvent) => {
+  const handleDragOver = useCallback((e) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragOver(true);
   }, []);
 
-  const handleDragLeave = useCallback((e: React.DragEvent) => {
+  const handleDragLeave = useCallback((e) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragOver(false);
   }, []);
 
   const handleDrop = useCallback(
-    (e: React.DragEvent) => {
+    (e) => {
       e.preventDefault();
       e.stopPropagation();
       setIsDragOver(false);
@@ -64,7 +58,7 @@ export default function UploadZone({ onFileSelect, isLoading, error }: UploadZon
   );
 
   const handleInputChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
+    (e) => {
       const files = e.target.files;
       if (files && files.length > 0) {
         handleFile(files[0]);
@@ -79,7 +73,7 @@ export default function UploadZone({ onFileSelect, isLoading, error }: UploadZon
     }
   }, [isLoading]);
 
-  const formatFileSize = (bytes: number): string => {
+  const formatFileSize = (bytes) => {
     if (bytes < 1024) return bytes + " B";
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
     return (bytes / (1024 * 1024)).toFixed(1) + " MB";

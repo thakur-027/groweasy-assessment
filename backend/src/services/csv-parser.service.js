@@ -1,11 +1,10 @@
 import { parse } from "csv-parse/sync";
-import type { ParsedCSV } from "../types";
 
 /**
  * Parses a CSV buffer into headers and records.
  * Handles BOM, quoted fields, and various edge cases.
  */
-export function parseCSV(buffer: Buffer): ParsedCSV {
+export function parseCSV(buffer) {
   // Remove BOM if present
   let content = buffer.toString("utf-8");
   if (content.charCodeAt(0) === 0xfeff) {
@@ -19,7 +18,7 @@ export function parseCSV(buffer: Buffer): ParsedCSV {
     throw new Error("CSV file is empty");
   }
 
-  const records: Record<string, string>[] = parse(content, {
+  const records = parse(content, {
     columns: true,
     skip_empty_lines: true,
     trim: true,
@@ -40,7 +39,7 @@ export function parseCSV(buffer: Buffer): ParsedCSV {
 
   // Clean up records — convert all values to strings
   const cleanedRecords = records.map((record) => {
-    const cleaned: Record<string, string> = {};
+    const cleaned = {};
     for (const key of headers) {
       cleaned[key] = String(record[key] ?? "").trim();
     }

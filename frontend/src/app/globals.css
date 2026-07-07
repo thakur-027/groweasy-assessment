@@ -1,48 +1,52 @@
 /* ══════════════════════════════════════════════════════════════════════
    GrowEasy CSV Importer — Design System
-   Premium dark-mode UI inspired by GrowEasy CRM
+   Modern SaaS dark theme (Vercel / Raycast inspired)
    ══════════════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 /* ── CSS Custom Properties ─────────────────────────────────────────── */
 :root {
-  /* Primary Colors */
-  --color-bg-primary: #0f1117;
-  --color-bg-secondary: #161822;
-  --color-bg-tertiary: #1c1f2e;
-  --color-bg-card: #1a1d2e;
-  --color-bg-card-hover: #1f2336;
-  --color-bg-elevated: #222639;
+  /* Backgrounds */
+  --color-bg-primary: #09090b;
+  --color-bg-secondary: #0a0a0c;
+  --color-bg-tertiary: #18181b;
+  --color-bg-card: #18181b;
+  --color-bg-card-hover: #1f1f23;
+  --color-bg-elevated: #27272a;
 
-  /* Accent Colors — GrowEasy Green */
-  --color-accent: #2ecc71;
-  --color-accent-hover: #27ae60;
-  --color-accent-light: rgba(46, 204, 113, 0.12);
-  --color-accent-glow: rgba(46, 204, 113, 0.3);
+  /* Accent — muted blue-white */
+  --color-accent: #fafafa;
+  --color-accent-hover: #e4e4e7;
+  --color-accent-light: rgba(250, 250, 250, 0.06);
+  --color-accent-subtle: rgba(250, 250, 250, 0.04);
+
+  /* Brand */
+  --color-brand: #3b82f6;
+  --color-brand-hover: #2563eb;
+  --color-brand-light: rgba(59, 130, 246, 0.1);
 
   /* Status Colors */
-  --color-success: #2ecc71;
-  --color-warning: #f39c12;
-  --color-error: #e74c3c;
-  --color-info: #3498db;
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
 
   /* Text Colors */
-  --color-text-primary: #f0f0f5;
-  --color-text-secondary: #a0a3b1;
-  --color-text-muted: #6b6e7d;
-  --color-text-inverse: #0f1117;
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #52525b;
+  --color-text-inverse: #09090b;
 
   /* Border Colors */
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.15);
-  --color-border-active: rgba(46, 204, 113, 0.4);
+  --color-border: #27272a;
+  --color-border-hover: #3f3f46;
+  --color-border-active: #52525b;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 20px rgba(46, 204, 113, 0.15);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.6);
 
   /* Spacing */
   --space-xs: 4px;
@@ -55,31 +59,24 @@
 
   /* Radii */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
   /* Transitions */
   --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
-  --transition-slow: 400ms ease;
+  --transition-normal: 200ms ease;
 
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.8125rem;
-  --font-size-base: 0.9375rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.375rem;
-  --font-size-2xl: 1.75rem;
-  --font-size-3xl: 2.25rem;
-  --font-size-4xl: 3rem;
-
-  /* Glass Effect */
-  --glass-bg: rgba(26, 29, 46, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.06);
-  --glass-backdrop: blur(20px);
+  --font-size-base: 0.875rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
 }
 
 /* ── Global Reset ──────────────────────────────────────────────────── */
@@ -101,39 +98,22 @@ body {
   font-family: var(--font-family);
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
-  line-height: 1.6;
+  line-height: 1.5;
   min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ── Animated Background ───────────────────────────────────────────── */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(ellipse at 20% 20%, rgba(46, 204, 113, 0.04) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(52, 152, 219, 0.04) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(46, 204, 113, 0.02) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* ── Links ─────────────────────────────────────────────────────────── */
 a {
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-text-primary);
 }
 
-/* ── Scrollbar Styling ─────────────────────────────────────────────── */
+/* ── Scrollbar ────────────────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -144,33 +124,28 @@ a:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--color-border-hover);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--color-border-active);
 }
 
-/* ── Selection ─────────────────────────────────────────────────────── */
+/* ── Selection ────────────────────────────────────────────────────── */
 ::selection {
-  background: var(--color-accent-light);
+  background: rgba(59, 130, 246, 0.3);
   color: var(--color-text-primary);
 }
 
-/* ── Utility Animations ────────────────────────────────────────────── */
+/* ── Animations ───────────────────────────────────────────────────── */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fadeInScale {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -181,7 +156,7 @@ a:hover {
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+  50% { opacity: 0.5; }
 }
 
 @keyframes spin {
@@ -189,54 +164,44 @@ a:hover {
   to { transform: rotate(360deg); }
 }
 
-@keyframes borderGlow {
-  0%, 100% { border-color: var(--color-accent); box-shadow: 0 0 10px var(--color-accent-glow); }
-  50% { border-color: var(--color-accent-hover); box-shadow: 0 0 20px var(--color-accent-glow); }
-}
-
-/* ── Common Components ─────────────────────────────────────────────── */
+/* ── Buttons ──────────────────────────────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  padding: 10px 24px;
+  padding: 8px 16px;
   font-family: var(--font-family);
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  border: none;
+  font-weight: 500;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all var(--transition-normal);
-  text-decoration: none;
+  transition: all var(--transition-fast);
   line-height: 1.4;
   white-space: nowrap;
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+  background: var(--color-text-primary);
   color: var(--color-text-inverse);
-  box-shadow: 0 2px 12px rgba(46, 204, 113, 0.3);
+  border-color: var(--color-text-primary);
 }
 
 .btn-primary:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 20px rgba(46, 204, 113, 0.4);
-}
-
-.btn-primary:active:not(:disabled) {
-  transform: translateY(0);
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
 }
 
 .btn-secondary {
   background: var(--color-bg-tertiary);
   color: var(--color-text-primary);
-  border: 1px solid var(--color-border);
+  border-color: var(--color-border);
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -247,7 +212,7 @@ a:hover {
 .btn-ghost {
   background: transparent;
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-border);
+  border-color: transparent;
 }
 
 .btn-ghost:hover:not(:disabled) {
@@ -256,16 +221,6 @@ a:hover {
 }
 
 .btn-lg {
-  padding: 14px 32px;
+  padding: 10px 24px;
   font-size: var(--font-size-base);
-  border-radius: var(--radius-lg);
-}
-
-/* ── Glass Card ────────────────────────────────────────────────────── */
-.glass-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: var(--glass-backdrop);
-  -webkit-backdrop-filter: var(--glass-backdrop);
 }

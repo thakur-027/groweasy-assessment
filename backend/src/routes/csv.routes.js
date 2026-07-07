@@ -1,10 +1,9 @@
-import { Router, type Request, type Response, type NextFunction } from "express";
+import { Router } from "express";
 import multer from "multer";
-import { parseCSV } from "../services/csv-parser.service";
-import { extractCRMRecords } from "../services/ai-extractor.service";
-import { createError } from "../middleware/error-handler";
-import { config } from "../config";
-import type { ProcessRequest } from "../types";
+import { parseCSV } from "../services/csv-parser.service.js";
+import { extractCRMRecords } from "../services/ai-extractor.service.js";
+import { createError } from "../middleware/error-handler.js";
+import { config } from "../config/index.js";
 
 const router = Router();
 
@@ -32,7 +31,7 @@ const upload = multer({
 router.post(
   "/upload",
   upload.single("file"),
-  async (req: Request, res: Response, next: NextFunction) => {
+  async (req, res, next) => {
     try {
       if (!req.file) {
         throw createError("No file uploaded", 400);
@@ -69,9 +68,9 @@ router.post(
  */
 router.post(
   "/process",
-  async (req: Request, res: Response, next: NextFunction) => {
+  async (req, res, next) => {
     try {
-      const { headers, records } = req.body as ProcessRequest;
+      const { headers, records } = req.body;
 
       if (!headers || !Array.isArray(headers) || headers.length === 0) {
         throw createError("Headers array is required", 400);

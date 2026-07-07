@@ -2,7 +2,7 @@
 
 An intelligent CSV importer that uses AI (Google Gemini) to map arbitrary CSV column structures into GrowEasy CRM format. Upload leads from Facebook, Google Ads, custom spreadsheets, or any CSV source — the AI handles the mapping.
 
-![Tech Stack](https://img.shields.io/badge/Next.js-15-black?logo=next.js) ![Express](https://img.shields.io/badge/Express-4.x-green?logo=express) ![Gemini](https://img.shields.io/badge/AI-Gemini%202.0-blue?logo=google) ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript)
+![Tech Stack](https://img.shields.io/badge/Next.js-16-black?logo=next.js) ![Express](https://img.shields.io/badge/Express-4.x-green?logo=express) ![Gemini](https://img.shields.io/badge/AI-Gemini%202.5-blue?logo=google) ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-yellow?logo=javascript) ![SCSS](https://img.shields.io/badge/SCSS-Modules-pink?logo=sass)
 
 ## ✨ Features
 
@@ -23,7 +23,8 @@ An intelligent CSV importer that uses AI (Google Gemini) to map arbitrary CSV co
 - **Loading States** — Smooth transitions and loading animations
 
 ### Technical
-- **TypeScript** — Full type safety across frontend and backend
+- **JavaScript (ES2022)** — Modern ES modules across frontend and backend
+- **SCSS Modules** — Scoped component styling with Sass features
 - **Zod Validation** — AI response validation with schema enforcement
 - **Retry Mechanism** — Exponential backoff for failed AI batches (3 retries)
 - **Error Handling** — Comprehensive error handling with user-friendly messages
@@ -40,22 +41,22 @@ groweasy-csv-importer/
 │   │   ├── middleware/        # Error handling middleware
 │   │   ├── routes/            # API routes (upload, process)
 │   │   ├── services/          # CSV parser, AI extractor, prompt
-│   │   ├── types/             # TypeScript interfaces & Zod schemas
-│   │   └── index.ts           # Server entry point
+│   │   ├── types/             # Zod schemas & validation
+│   │   └── index.js           # Server entry point
 │   ├── .env.example           # Environment template
 │   ├── Dockerfile
 │   └── package.json
-├── frontend/                   # Next.js 15 application
+├── frontend/                   # Next.js 16 application
 │   ├── src/
 │   │   ├── app/               # App router (layout, page, globals.css)
-│   │   ├── components/        # UI components
+│   │   ├── components/        # UI components (JSX + SCSS modules)
 │   │   │   ├── CSVImporter/   # Main orchestrator
 │   │   │   ├── UploadZone/    # Drag & drop upload
 │   │   │   ├── DataTable/     # Virtualized data table
 │   │   │   ├── ProgressBar/   # AI processing progress
 │   │   │   ├── ResultsView/   # Import results with stats
 │   │   │   └── StepIndicator/ # Step flow indicator
-│   │   └── lib/               # API client, types
+│   │   └── lib/               # API client
 │   ├── Dockerfile
 │   └── package.json
 ├── samples/                    # Sample CSV files for testing
@@ -92,6 +93,9 @@ npm run install:all
 ```bash
 # Backend
 cp backend/.env.example backend/.env
+
+# Frontend
+cp frontend/.env.example frontend/.env.local
 ```
 
 Edit `backend/.env` and add your Gemini API key:
@@ -197,9 +201,8 @@ Set environment variable: `NEXT_PUBLIC_API_URL=https://your-backend-url.com/api`
 ### Backend → Render / Railway
 1. Connect your GitHub repo
 2. Set root directory to `backend/`
-3. Build command: `npm run build`
-4. Start command: `npm start`
-5. Set environment variables: `GEMINI_API_KEY`, `FRONTEND_URL`, `PORT`
+3. Start command: `npm start`
+4. Set environment variables: `GEMINI_API_KEY`, `FRONTEND_URL`, `PORT`
 
 ## 📋 CRM Fields Reference
 

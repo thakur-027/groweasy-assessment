@@ -3,11 +3,7 @@
  * Carefully engineered for accurate, consistent mapping from arbitrary CSV columns.
  */
 
-export function buildExtractionPrompt(
-  headers: string[],
-  records: Record<string, string>[],
-  batchStartIndex: number
-): string {
+export function buildExtractionPrompt(headers, records, batchStartIndex) {
   const recordsWithIndex = records.map((record, i) => ({
     _rowIndex: batchStartIndex + i,
     ...record,
@@ -60,7 +56,7 @@ Map the input data to these exact CRM fields:
    - "Remarks", "Comments", "Notes" → crm_note
    - "Source", "Lead Source", "Campaign" → data_source (only if matches allowed values)
 
-6. **No line breaks** in any field value. Replace line breaks with " | " or "\\n" (escaped).
+6. **No line breaks** in any field value. Replace line breaks with " | " or "\\\\n" (escaped).
 
 7. **Date handling**: Convert any date format to a JavaScript-parseable format. Examples: "13/05/2026" → "2026-05-13", "May 13, 2026" → "2026-05-13".
 

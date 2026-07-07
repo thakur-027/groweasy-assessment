@@ -1,19 +1,9 @@
 "use client";
 
 import React from "react";
-import styles from "./ProgressBar.module.css";
+import styles from "./ProgressBar.module.scss";
 
-interface ProgressBarProps {
-  currentBatch: number;
-  totalBatches: number;
-  totalRecords: number;
-}
-
-export default function ProgressBar({
-  currentBatch,
-  totalBatches,
-  totalRecords,
-}: ProgressBarProps) {
+export default function ProgressBar({ currentBatch, totalBatches, totalRecords }) {
   const progress = totalBatches > 0 ? (currentBatch / totalBatches) * 100 : 0;
   const processedRecords = Math.min(currentBatch * 25, totalRecords);
 

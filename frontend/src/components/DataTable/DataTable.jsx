@@ -1,15 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import styles from "./DataTable.module.css";
-
-interface DataTableProps {
-  headers: string[];
-  records: Record<string, string>[];
-  maxHeight?: string;
-  emptyMessage?: string;
-  rowHighlight?: (record: Record<string, string>, index: number) => string | undefined;
-}
+import styles from "./DataTable.module.scss";
 
 const ROW_HEIGHT = 44;
 const BUFFER_ROWS = 10;
@@ -20,8 +12,8 @@ export default function DataTable({
   maxHeight = "500px",
   emptyMessage = "No data to display",
   rowHighlight,
-}: DataTableProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+}) {
+  const containerRef = useRef(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [containerHeight, setContainerHeight] = useState(500);
 
@@ -38,7 +30,7 @@ export default function DataTable({
     return () => observer.disconnect();
   }, []);
 
-  const handleScroll = useCallback((e: React.UIEvent<HTMLDivElement>) => {
+  const handleScroll = useCallback((e) => {
     setScrollTop(e.currentTarget.scrollTop);
   }, []);
 

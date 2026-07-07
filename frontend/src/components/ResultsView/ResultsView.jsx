@@ -2,13 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import DataTable from "../DataTable/DataTable";
-import type { CRMRecord, SkippedRecord, ProcessingResult } from "@/lib/types";
-import styles from "./ResultsView.module.css";
-
-interface ResultsViewProps {
-  result: ProcessingResult;
-  onReset: () => void;
-}
+import styles from "./ResultsView.module.scss";
 
 const CRM_HEADERS = [
   "created_at",
@@ -28,17 +22,15 @@ const CRM_HEADERS = [
   "description",
 ];
 
-type TabKey = "imported" | "skipped";
-
-export default function ResultsView({ result, onReset }: ResultsViewProps) {
-  const [activeTab, setActiveTab] = useState<TabKey>("imported");
+export default function ResultsView({ result, onReset }) {
+  const [activeTab, setActiveTab] = useState("imported");
 
   const importedRecords = useMemo(
     () =>
       result.importedRecords.map((record) => {
-        const flat: Record<string, string> = {};
+        const flat = {};
         for (const key of CRM_HEADERS) {
-          flat[key] = (record as unknown as Record<string, string>)[key] || "";
+          flat[key] = record[key] || "";
         }
         return flat;
       }),
@@ -55,7 +47,7 @@ export default function ResultsView({ result, onReset }: ResultsViewProps) {
 
   const skippedHeaders = useMemo(() => {
     if (skippedRecords.length === 0) return ["row", "reason"];
-    const allKeys = new Set<string>();
+    const allKeys = new Set();
     allKeys.add("row");
     allKeys.add("reason");
     for (const r of skippedRecords) {
@@ -75,7 +67,7 @@ export default function ResultsView({ result, onReset }: ResultsViewProps) {
     const csvRows = [CRM_HEADERS.join(",")];
     for (const record of result.importedRecords) {
       const row = CRM_HEADERS.map((h) => {
-        const val = (record as unknown as Record<string, string>)[h] || "";
+        const val = record[h] || "";
         // Escape quotes and wrap in quotes if contains comma, quote, or newline
         if (val.includes(",") || val.includes('"') || val.includes("\n")) {
           return `"${val.replace(/"/g, '""')}"`;

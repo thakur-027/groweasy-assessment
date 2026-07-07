@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  animation: fadeIn 0.4s ease;
+  animation: fadeIn 0.3s ease;
 }
 
 /* ── Dropzone ────────────────────────────────────────────────────── */
@@ -12,30 +12,28 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-lg);
-  padding: var(--space-3xl) var(--space-xl);
-  border: 2px dashed var(--color-border-hover);
+  gap: var(--space-md);
+  padding: var(--space-2xl) var(--space-xl);
+  border: 1px dashed var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg-secondary);
   cursor: pointer;
-  transition: all var(--transition-normal);
-  min-height: 280px;
+  transition: all var(--transition-fast);
+  min-height: 240px;
 }
 
 .dropzone:hover {
-  border-color: var(--color-accent);
-  background: var(--color-bg-tertiary);
+  border-color: var(--color-border-active);
+  background: var(--color-bg-card-hover);
 }
 
 .dropzone:hover .uploadIcon {
-  transform: translateY(-4px);
-  color: var(--color-accent);
+  color: var(--color-text-primary);
 }
 
 .dragOver {
-  border-color: var(--color-accent) !important;
-  background: var(--color-accent-light) !important;
-  animation: borderGlow 1.5s ease-in-out infinite;
+  border-color: var(--color-brand) !important;
+  background: var(--color-brand-light) !important;
 }
 
 .loading {
@@ -45,6 +43,7 @@
 
 .hasError {
   border-color: var(--color-error);
+  background: rgba(239, 68, 68, 0.02);
 }
 
 .fileInput {
@@ -53,19 +52,20 @@
 
 /* ── Icon ────────────────────────────────────────────────────────── */
 .iconWrapper {
-  width: 80px;
-  height: 80px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-accent-light);
-  transition: all var(--transition-normal);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
 }
 
 .uploadIcon {
-  color: var(--color-accent);
-  transition: all var(--transition-normal);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
 }
 
 /* ── Text ────────────────────────────────────────────────────────── */
@@ -74,14 +74,14 @@
 }
 
 .mainText {
-  font-size: var(--font-size-lg);
-  font-weight: 600;
+  font-size: var(--font-size-base);
+  font-weight: 500;
   color: var(--color-text-primary);
-  margin-bottom: var(--space-xs);
+  margin-bottom: 2px;
 }
 
 .subText {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
 }
 
@@ -95,9 +95,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
+  padding: 4px 12px;
   font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   background: var(--color-bg-tertiary);
   border-radius: var(--radius-full);
   border: 1px solid var(--color-border);
@@ -112,10 +112,10 @@
 }
 
 .spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--color-border);
-  border-top-color: var(--color-accent);
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-text-primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -123,7 +123,6 @@
 .loadingText {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
-  animation: pulse 1.5s ease-in-out infinite;
 }
 
 /* ── File Info ────────────────────────────────────────────────────── */
@@ -131,22 +130,21 @@
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-md) var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.2s ease;
 }
 
 .fileIcon {
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
   flex-shrink: 0;
 }
 
 .fileDetails {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   flex: 1;
   min-width: 0;
 }
@@ -167,6 +165,7 @@
 
 .checkIcon {
   flex-shrink: 0;
+  color: var(--color-success);
 }
 
 /* ── Error ────────────────────────────────────────────────────────── */
@@ -174,29 +173,29 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-md) var(--space-lg);
-  background: rgba(231, 76, 60, 0.08);
-  border: 1px solid rgba(231, 76, 60, 0.2);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.15);
   border-radius: var(--radius-md);
   color: var(--color-error);
   font-size: var(--font-size-sm);
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.2s ease;
 }
 
 /* ── Responsive ──────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .dropzone {
-    padding: var(--space-2xl) var(--space-lg);
-    min-height: 220px;
+    padding: var(--space-xl) var(--space-lg);
+    min-height: 200px;
   }
 
   .iconWrapper {
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
   }
 
   .uploadIcon {
-    width: 36px;
-    height: 36px;
+    width: 24px;
+    height: 24px;
   }
 }

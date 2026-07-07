@@ -7,22 +7,21 @@ import DataTable from "../DataTable/DataTable";
 import ProgressBar from "../ProgressBar/ProgressBar";
 import ResultsView from "../ResultsView/ResultsView";
 import { uploadCSV, processCSV } from "@/lib/api";
-import type { AppStep, PreviewData, ProcessingResult } from "@/lib/types";
-import styles from "./CSVImporter.module.css";
+import styles from "./CSVImporter.module.scss";
 
 export default function CSVImporter() {
-  const [step, setStep] = useState<AppStep>("upload");
+  const [step, setStep] = useState("upload");
   const [isUploading, setIsUploading] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [uploadError, setUploadError] = useState<string>();
-  const [processError, setProcessError] = useState<string>();
-  const [previewData, setPreviewData] = useState<PreviewData | null>(null);
-  const [result, setResult] = useState<ProcessingResult | null>(null);
+  const [uploadError, setUploadError] = useState(undefined);
+  const [processError, setProcessError] = useState(undefined);
+  const [previewData, setPreviewData] = useState(null);
+  const [result, setResult] = useState(null);
   const [currentBatch, setCurrentBatch] = useState(0);
   const [totalBatches, setTotalBatches] = useState(0);
 
   // Step 1: Handle file upload
-  const handleFileSelect = useCallback(async (file: File) => {
+  const handleFileSelect = useCallback(async (file) => {
     setIsUploading(true);
     setUploadError(undefined);
 

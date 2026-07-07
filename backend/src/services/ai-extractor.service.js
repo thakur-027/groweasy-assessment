@@ -1,21 +1,15 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { config } from "../config";
-import { buildExtractionPrompt } from "./prompt";
-import {
-  CRMRecordSchema,
-  type CRMRecord,
-  type SkippedRecord,
-  type BatchResult,
-  type ProcessingResult,
-} from "../types";
+import { config } from "../config/index.js";
+import { buildExtractionPrompt } from "./prompt.js";
+import { CRMRecordSchema } from "../types/index.js";
 
 const genAI = new GoogleGenerativeAI(config.geminiApiKey);
 
 /**
  * Splits an array into batches of the specified size.
  */
-function batchArray<T>(array: T[], batchSize: number): T[][] {
-  const batches: T[][] = [];
+function batchArray(array, batchSize) {
+  const batches = [];
   for (let i = 0; i < array.length; i += batchSize) {
     batches.push(array.slice(i, i + batchSize));
   }
@@ -25,7 +19,7 @@ function batchArray<T>(array: T[], batchSize: number): T[][] {
 /**
  * Extracts JSON from AI response, handling possible markdown code fences.
  */
-function extractJSON(text: string): string {
+function extractJSON(text) {
   // Remove markdown code fences if present
   let cleaned = text.trim();
   if (cleaned.startsWith("```json")) {
@@ -42,12 +36,7 @@ function extractJSON(text: string): string {
 /**
  * Processes a single batch through the Gemini AI with retry logic.
  */
-async function processBatch(
-  headers: string[],
-  records: Record<string, string>[],
-  batchStartIndex: number,
-  retryCount: number = 0
-): Promise<BatchResult> {
+async function processBatch(headers, records, batchStartIndex, retryCount = 0) {
   const prompt = buildExtractionPrompt(headers, records, batchStartIndex);
 
   try {
@@ -60,7 +49,7 @@ async function processBatch(
     const parsed = JSON.parse(jsonStr);
 
     // Validate and transform imported records
-    const imported: CRMRecord[] = [];
+    const imported = [];
     for (const record of parsed.imported || []) {
       const { _rowIndex, ...crmData } = record;
       try {
@@ -89,7 +78,7 @@ async function processBatch(
     }
 
     // Process skipped records
-    const skipped: SkippedRecord[] = [];
+    const skipped = [];
     for (const skip of parsed.skipped || []) {
       const rowIdx = skip._rowIndex;
       const originalRecord =
@@ -124,7 +113,7 @@ async function processBatch(
     );
 
     // Return all records in this batch as skipped
-    const skipped: SkippedRecord[] = records.map((record, i) => ({
+    const skipped = records.map((record, i) => ({
       rowIndex: batchStartIndex + i,
       originalData: record,
       reason: `AI processing failed: ${errMsg}`,
@@ -138,11 +127,7 @@ async function processBatch(
  * Main extraction function — batches records and processes them through AI.
  * Returns a callback-based progress mechanism.
  */
-export async function extractCRMRecords(
-  headers: string[],
-  records: Record<string, string>[],
-  onProgress?: (completed: number, total: number) => void
-): Promise<ProcessingResult> {
+export async function extractCRMRecords(headers, records, onProgress) {
   if (!config.geminiApiKey) {
     throw new Error("GEMINI_API_KEY is not configured");
   }
@@ -150,8 +135,8 @@ export async function extractCRMRecords(
   const batches = batchArray(records, config.batchSize);
   const totalBatches = batches.length;
 
-  const allImported: CRMRecord[] = [];
-  const allSkipped: SkippedRecord[] = [];
+  const allImported = [];
+  const allSkipped = [];
 
   for (let i = 0; i < batches.length; i++) {
     const batchStartIndex = i * config.batchSize;
