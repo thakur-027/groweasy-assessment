@@ -5,6 +5,7 @@ An intelligent CSV importer that uses AI (Google Gemini) to map arbitrary CSV co
 ## 🔗 Live Deployments
 * **Live Application URL**: [https://groweasy-assessment.vercel.app/](https://groweasy-assessment.vercel.app/)
 * **API Backend URL**: [https://groweasy-assessment.onrender.com](https://groweasy-assessment.onrender.com)
+* **API Health Check (Backend Status)**: [https://groweasy-assessment.onrender.com/api/health](https://groweasy-assessment.onrender.com/api/health)
 
 ![Tech Stack](https://img.shields.io/badge/Next.js-16-black?logo=next.js) ![Express](https://img.shields.io/badge/Express-4.x-green?logo=express) ![Gemini](https://img.shields.io/badge/AI-Gemini%202.5-blue?logo=google) ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-yellow?logo=javascript) ![SCSS](https://img.shields.io/badge/SCSS-Modules-pink?logo=sass)
 
